@@ -11,11 +11,11 @@ Windows PowerShell：
     git clone https://github.com/GraceSword/cocos-resource-merge.git $repo
     powershell -ExecutionPolicy Bypass -File "$repo\install.ps1"
 
-安装脚本会将 Skill 解压到 $env:USERPROFILE\.codex\skills\cocos-resource-merge，并安装 Pillow 依赖。重新打开 Codex 对话后使用 $cocos-resource-merge。
+安装脚本会将 Skill 解压到用户目录下的 .codex\skills\cocos-resource-merge，并安装 Pillow 依赖。重新打开 Codex 对话后使用 $cocos-resource-merge。
 
 ## 每台电脑登记分支
 
-    $skill = "$env:USERPROFILE\.codex\skills\cocos-resource-merge"
+    $skill = Join-Path $env:USERPROFILE ".codex\skills\cocos-resource-merge"
     py -3 -B "$skill\scripts\merge.py" register "小游戏" "C:\SVN\minigame-ob-2.4"
     py -3 -B "$skill\scripts\merge.py" register "欧美" "C:\SVN\us-ob-2.4"
     py -3 -B "$skill\scripts\merge.py" list
